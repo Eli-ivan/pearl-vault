@@ -1,5 +1,5 @@
 class Api::VaultsController < ApplicationController
-  before_action :set_vault, only: [:show, :update, :destroy]
+  before_action :set_vault, only: [ :show, :update, :destroy ]
 
   def index
     @vaults = current_user.vaults
@@ -10,13 +10,13 @@ class Api::VaultsController < ApplicationController
     if can_access_vault?(@vault)
       render json: { vault: @vault }
     else
-      render json: { error: 'Access denied' }, status: :forbidden
+      render json: { error: "Access denied" }, status: :forbidden
     end
   end
 
   def create
     @vault = current_user.vaults.build(vault_params)
-    
+
     if @vault.save
       render json: { vault: @vault }, status: :created
     else
@@ -32,7 +32,7 @@ class Api::VaultsController < ApplicationController
         render json: { errors: @vault.errors.full_messages }, status: :unprocessable_entity
       end
     else
-      render json: { error: 'Only vault owner can update' }, status: :forbidden
+      render json: { error: "Only vault owner can update" }, status: :forbidden
     end
   end
 
@@ -41,7 +41,7 @@ class Api::VaultsController < ApplicationController
       @vault.destroy
       head :no_content
     else
-      render json: { error: 'Only vault owner can delete' }, status: :forbidden
+      render json: { error: "Only vault owner can delete" }, status: :forbidden
     end
   end
 

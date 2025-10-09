@@ -1,5 +1,5 @@
 class Api::DocumentsController < ApplicationController
-  before_action :set_document, only: [:show, :update, :destroy]
+  before_action :set_document, only: [ :show, :update, :destroy ]
 
   def index
     vault_id = params[:vault_id]
@@ -8,7 +8,7 @@ class Api::DocumentsController < ApplicationController
       if can_access_vault?(vault)
         @documents = vault.documents
       else
-        render json: { error: 'Access denied' }, status: :forbidden
+        render json: { error: "Access denied" }, status: :forbidden
         return
       end
     else
@@ -19,7 +19,7 @@ class Api::DocumentsController < ApplicationController
 
     # Apply search filter if provided
     if params[:search].present?
-      @documents = @documents.where("title ILIKE ? OR content ILIKE ?", 
+      @documents = @documents.where("title ILIKE ? OR content ILIKE ?",
                                    "%#{params[:search]}%", "%#{params[:search]}%")
     end
 
@@ -30,24 +30,24 @@ class Api::DocumentsController < ApplicationController
     if can_access_vault?(@document.vault)
       render json: { document: @document }
     else
-      render json: { error: 'Access denied' }, status: :forbidden
+      render json: { error: "Access denied" }, status: :forbidden
     end
   end
 
   def create
     vault = Vault.find(params[:vault_id])
-    
+
     if can_access_vault?(vault)
       @document = vault.documents.build(document_params)
       @document.user = current_user
-      
+
       if @document.save
         render json: { document: @document }, status: :created
       else
         render json: { errors: @document.errors.full_messages }, status: :unprocessable_entity
       end
     else
-      render json: { error: 'Access denied' }, status: :forbidden
+      render json: { error: "Access denied" }, status: :forbidden
     end
   end
 
@@ -59,7 +59,7 @@ class Api::DocumentsController < ApplicationController
         render json: { errors: @document.errors.full_messages }, status: :unprocessable_entity
       end
     else
-      render json: { error: 'Access denied' }, status: :forbidden
+      render json: { error: "Access denied" }, status: :forbidden
     end
   end
 
@@ -68,7 +68,7 @@ class Api::DocumentsController < ApplicationController
       @document.destroy
       head :no_content
     else
-      render json: { error: 'Access denied' }, status: :forbidden
+      render json: { error: "Access denied" }, status: :forbidden
     end
   end
 

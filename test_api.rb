@@ -9,7 +9,7 @@ BASE_URL = 'http://localhost:3000/api'
 def make_request(method, path, body = nil, api_key = nil)
   uri = URI("#{BASE_URL}#{path}")
   http = Net::HTTP.new(uri.host, uri.port)
-  
+
   request = case method.upcase
   when 'GET'
     Net::HTTP::Get.new(uri)
@@ -20,16 +20,16 @@ def make_request(method, path, body = nil, api_key = nil)
   when 'DELETE'
     Net::HTTP::Delete.new(uri)
   end
-  
+
   request['Content-Type'] = 'application/json'
   request['Authorization'] = "Bearer #{api_key}" if api_key
   request.body = body.to_json if body
-  
+
   response = http.request(request)
   puts "#{method} #{path} - Status: #{response.code}"
   puts "Response: #{response.body}" if response.body && !response.body.empty?
   puts "---"
-  
+
   JSON.parse(response.body) if response.body && !response.body.empty?
 rescue => e
   puts "Error: #{e.message}"
@@ -53,7 +53,7 @@ end
 
 # Test 2: Create a vault
 puts "2. Creating vault..."
-vault_response = make_request('POST', '/vaults', 
+vault_response = make_request('POST', '/vaults',
   { vault: { name: 'Test Vault', description: 'A test vault' } }, api_key)
 if vault_response && vault_response['vault']
   vault_id = vault_response['vault']['id']

@@ -7,15 +7,15 @@ Rails.application.routes.draw do
 
   # API routes
   namespace :api do
-    resources :users, only: [:create, :show, :update, :destroy]
-    
-    resources :vaults, only: [:index, :show, :create, :update, :destroy] do
-      resources :documents, only: [:index, :create]
-      resources :memberships, only: [:index, :create]
+    resources :users, only: [ :create, :show, :update, :destroy ]
+
+    resources :vaults, only: [ :index, :show, :create, :update, :destroy ] do
+      resources :documents, only: [ :index, :create ]
+      resources :memberships, only: [ :index, :create ]
     end
-    
-    resources :documents, only: [:index, :show, :update, :destroy]
-    resources :memberships, only: [:show, :update, :destroy]
+
+    resources :documents, only: [ :index, :show, :update, :destroy ]
+    resources :memberships, only: [ :show, :update, :destroy ]
   end
 
   # Defines the root path route ("/")
