@@ -11,9 +11,11 @@ Rails.application.routes.draw do
     
     resources :vaults, only: [:index, :show, :create, :update, :destroy] do
       resources :documents, only: [:index, :create]
+      resources :memberships, only: [:index, :create]
     end
     
     resources :documents, only: [:index, :show, :update, :destroy]
+    resources :memberships, only: [:show, :update, :destroy]
   end
 
   # Defines the root path route ("/")

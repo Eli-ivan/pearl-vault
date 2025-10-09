@@ -4,11 +4,11 @@ class ApplicationController < ActionController::API
   private
 
   def authenticate_user!
-    api_key = request.headers['Authorization']&.gsub('Bearer ', '')
+    api_key = request.headers["Authorization"]&.gsub("Bearer ", "")
     @current_user = User.find_by(api_key: api_key)
-    
+
     unless @current_user
-      render json: { error: 'Invalid API key' }, status: :unauthorized
+      render json: { error: "Invalid API key" }, status: :unauthorized
     end
   end
 
